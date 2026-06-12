@@ -1,0 +1,85 @@
+{
+  "dataset_path": "c:\\Users\\Gopalam Vinay\\OneDrive\\Desktop\\Mental Health Risk Detector from Social Media Text\\dataset\\reddit_mental_health_demo.csv",
+  "text_column": "text",
+  "label_column": "label",
+  "best_model": "Logistic Regression",
+  "labels": [
+    "high_risk",
+    "low_risk",
+    "moderate_risk"
+  ],
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "accuracy": 0.8973880597014925,
+      "precision": 0.8967398039934421,
+      "recall": 0.8973880597014925,
+      "f1_score": 0.8967573141388074,
+      "confusion_matrix": [
+        [
+          323,
+          0,
+          26
+        ],
+        [
+          0,
+          331,
+          20
+        ],
+        [
+          30,
+          34,
+          308
+        ]
+      ]
+    },
+    {
+      "name": "Multinomial Naive Bayes",
+      "accuracy": 0.8973880597014925,
+      "precision": 0.8967398039934421,
+      "recall": 0.8973880597014925,
+      "f1_score": 0.8967573141388074,
+      "confusion_matrix": [
+        [
+          323,
+          0,
+          26
+        ],
+        [
+          0,
+          331,
+          20
+        ],
+        [
+          30,
+          34,
+          308
+        ]
+      ]
+    },
+    {
+      "name": "SVM",
+      "accuracy": 0.8973880597014925,
+      "precision": 0.8967398039934421,
+      "recall": 0.8973880597014925,
+      "f1_score": 0.8967573141388074,
+      "confusion_matrix": [
+        [
+          323,
+          0,
+          26
+        ],
+        [
+          0,
+          331,
+          20
+        ],
+        [
+          30,
+          34,
+          308
+        ]
+      ]
+    }
+  ]
+}
