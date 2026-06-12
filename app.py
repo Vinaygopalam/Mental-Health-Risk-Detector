@@ -768,10 +768,41 @@ def load_metrics() -> dict[str, Any] | None:
     return None
 
 
+def normalize_metrics_payload(metrics_payload: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not metrics_payload:
+        return metrics_payload
+
+    configured_dataset_path = Path(metrics_payload.get("dataset_path", ""))
+    if configured_dataset_path.is_absolute() and not configured_dataset_path.exists():
+        metrics_payload["dataset_path"] = "dataset/reddit_mental_health_demo.csv"
+
+    return metrics_payload
+
+
 def load_comparison_table() -> pd.DataFrame | None:
     if COMPARISON_PATH.exists():
         return pd.read_csv(COMPARISON_PATH)
     return None
+
+
+def resolve_metrics_dataset_path(metrics_payload: dict[str, Any] | None) -> Path:
+    configured_path = metrics_payload.get("dataset_path") if metrics_payload else None
+    candidates: list[Path] = []
+
+    if configured_path:
+        configured = Path(configured_path)
+        if configured.is_absolute() and configured.exists():
+            return configured
+        candidates.append(ROOT_DIR / configured)
+        candidates.append(configured)
+
+    candidates.append(ROOT_DIR / "dataset" / "reddit_mental_health_demo.csv")
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    return candidates[-1]
 
 
 def analyze_sentiment(text: str) -> dict[str, float]:
@@ -1390,7 +1421,7 @@ def build_prediction_report_pdf(report_payload: dict[str, Any]) -> bytes:
 
 
 artifact = load_artifact()
-metrics = load_metrics()
+metrics = normalize_metrics_payload(load_metrics())
 comparison_table = load_comparison_table()
 
 if "user_text" not in st.session_state:
@@ -1844,7 +1875,11 @@ st.sidebar.markdown(
 if metrics:
     st.sidebar.markdown("---")
     st.sidebar.markdown("**Dataset Snapshot**")
-    st.sidebar.write(f"Rows: **{len(pd.read_csv(Path(metrics['dataset_path'])))}**")
+    dataset_path = resolve_metrics_dataset_path(metrics)
+    if dataset_path.exists():
+        st.sidebar.write(f"Rows: **{len(pd.read_csv(dataset_path))}**")
+    else:
+        st.sidebar.write("Rows: **dataset file not bundled**")
     st.sidebar.write(f"Best model: **{metrics['best_model']}**")
 
 stats_column_1, stats_column_2, stats_column_3 = st.columns(3)

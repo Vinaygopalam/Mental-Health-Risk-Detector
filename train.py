@@ -83,6 +83,13 @@ def resolve_dataset_path(dataset_path: Path) -> Path:
     )
 
 
+def to_project_relative_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT_DIR))
+    except ValueError:
+        return str(path)
+
+
 def detect_columns(dataframe: pd.DataFrame, text_column: str | None, label_column: str | None) -> tuple[str, str]:
     columns = list(dataframe.columns)
 
@@ -182,6 +189,7 @@ def save_outputs(
     dataset_path: Path,
 ) -> None:
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    dataset_display_path = to_project_relative_path(dataset_path)
 
     artifact = {
         "model_name": best_result.name,
@@ -189,7 +197,7 @@ def save_outputs(
         "label_encoder": label_encoder,
         "text_column": text_column,
         "label_column": label_column,
-        "dataset_path": str(dataset_path),
+        "dataset_path": dataset_display_path,
         "preprocessing_steps": ["lowercase", "punctuation_removal", "stopword_removal", "tokenization", "lemmatization"],
     }
 
@@ -210,7 +218,7 @@ def save_outputs(
     comparison_frame.to_csv(COMPARISON_PATH, index=False)
 
     metrics_payload = {
-        "dataset_path": str(dataset_path),
+        "dataset_path": dataset_display_path,
         "text_column": text_column,
         "label_column": label_column,
         "best_model": best_result.name,

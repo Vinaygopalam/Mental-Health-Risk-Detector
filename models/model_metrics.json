@@ -1,5 +1,5 @@
 {
-  "dataset_path": "c:\\Users\\Gopalam Vinay\\OneDrive\\Desktop\\Mental Health Risk Detector from Social Media Text\\dataset\\reddit_mental_health_demo.csv",
+  "dataset_path": "dataset/reddit_mental_health_demo.csv",
   "text_column": "text",
   "label_column": "label",
   "best_model": "Logistic Regression",
