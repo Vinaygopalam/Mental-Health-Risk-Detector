@@ -235,7 +235,7 @@ Vinay Gopalam
 GitHub: https://github.com/Vinaygopalam
 
 Live Demo
-https://skill-exchange-iota.vercel.app/login
+https://mental-health-risk-detector-8kqr.onrender.com/
 
 ---
 
