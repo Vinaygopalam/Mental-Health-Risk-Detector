@@ -229,6 +229,14 @@ Mental Health Risk Detector from Social Media Text/
 
 *Placeholder paths — replace with your own screenshots in a `docs/screenshots/` folder.*
 
+Author
+Vinay Gopalam
+
+GitHub: https://github.com/Vinaygopalam
+
+Live Demo
+https://skill-exchange-iota.vercel.app/login
+
 ---
 
 ## Disclaimer
